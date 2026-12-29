@@ -2,7 +2,7 @@ name: unbotch
 description: Runs a step and, when it fails, writes why in the job summary and marks the line that broke. Offline, no AI.
 author: Vikas Pritam S
 branding:
-  icon: tool
+  icon: terminal
   color: orange
 
 inputs:
