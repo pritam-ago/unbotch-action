@@ -1,0 +1,34 @@
+name: unbotch
+description: Runs a step and, when it fails, writes why in the job summary and marks the line that broke. Offline, no AI.
+author: Vikas Pritam S
+branding:
+  icon: tool
+  color: orange
+
+inputs:
+  run:
+    description: The command to run, written as you would in a run step. Several lines are fine.
+    required: true
+  working-directory:
+    description: The folder to run it in, from the repository root.
+    required: false
+    default: .
+  version:
+    description: The unbotch release to use, like v0.7.0.
+    required: false
+    default: v0.7.0
+
+runs:
+  using: composite
+  steps:
+    - name: Install unbotch
+      shell: bash
+      env:
+        UNBOTCH_VERSION: ${{ inputs.version }}
+      run: '"$GITHUB_ACTION_PATH/install.sh"'
+    - name: Run, and explain a failure
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        UNBOTCH_RUN: ${{ inputs.run }}
+      run: unbotch report --github bash -e -o pipefail -c "$UNBOTCH_RUN"
