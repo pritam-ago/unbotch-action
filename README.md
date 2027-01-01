@@ -47,7 +47,7 @@ When `npm ci` finds the lock file out of date, the job summary shows:
 >
 > ▸ Command, system and the last 2 lines of output
 >
-> Explained by unbotch 0.7.0, offline and with no AI.
+> Explained by unbotch 0.11.1, offline and with no AI.
 
 and the run's annotations list the same cause. When unbotch finds a line of your own code in the
 error, the annotation sits on that line in the pull request's files.
@@ -81,7 +81,7 @@ annotation is added.
 | --- | --- | --- |
 | `run` | The command to run, as in a `run:` step. Several lines are fine. | required |
 | `working-directory` | The folder to run it in, from the repository root. | `.` |
-| `version` | The unbotch release to use. | `v0.7.0` |
+| `version` | The unbotch release to use. | `v0.11.1` |
 
 It runs on Linux and macOS runners. Windows runners aren't supported yet.
 
